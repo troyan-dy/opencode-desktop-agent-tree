@@ -1,5 +1,9 @@
 # Дерево агентов для OpenCode Desktop
 
+[![CI](https://github.com/troyan-dy/opencode-desktop-agent-tree/actions/workflows/ci.yml/badge.svg)](https://github.com/troyan-dy/opencode-desktop-agent-tree/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/troyan-dy/opencode-desktop-agent-tree)](https://github.com/troyan-dy/opencode-desktop-agent-tree/releases/latest)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+
 Откройте **боковую панель → «+» → «Агенты»**, чтобы увидеть, кто кого запустил, какое поручение получил каждый субагент и что он делает сейчас. Нажатие на карточку открывает переписку поверх основного чата. Плагин работает во всех проектах; проверен в **OpenCode Desktop 2.3.2**.
 
 ## Промпт для установки
@@ -47,11 +51,24 @@ local-themes/agent-tree внутри моего глобального ката�
 
 ## Разработка
 
-Для сборки и модульных тестов достаточно Node.js 24:
+Репозиторий не требует внешних npm-зависимостей — для сборки и модульных тестов достаточно Node.js 24:
 
 ```sh
 node --test
 node build.cjs
 ```
 
-Сборка записывается в `gui-experimental.cjs` в корне репозитория. Плагин использует [GUI API OpenCode Desktop](https://opencode.ai/docs/build/plugins/gui).
+Проверка рендеринга карточек в реальном DOM (требуется установленный Chrome/Chromium):
+
+```sh
+node scripts/smoke-cards.cjs /path/to/chrome
+```
+
+### Структура проекта
+
+- `src/` — исходные модули дерева (`tree.cjs`, `watch.cjs`), карточек (`cards.cjs`, `card-view.cjs`), переписки и индикатора контекста (`timeline.cjs`, `context-ring.cjs`, `transcript.cjs`), а также точка входа плагина (`gui.cjs`).
+- `test/` — модульные тесты на встроенном `node:test`.
+- `scripts/` — smoke-тесты для проверки карточек и оверлея в headless-браузере.
+- `build.cjs` — сборщик, который объединяет модули `src/` в единый файл `gui-experimental.cjs` в корне репозитория.
+
+Плагин использует [GUI API OpenCode Desktop](https://opencode.ai/docs/build/plugins/gui).
